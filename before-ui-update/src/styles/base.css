@@ -1,0 +1,258 @@
+/* Fontsource's Inter subsets leave out "✓"; this is that one glyph from Inter Medium. */
+@font-face {
+  font-family: "Inter";
+  font-weight: 500;
+  font-style: normal;
+  src: url("../fonts/inter-500-checkmark.woff2") format("woff2");
+  unicode-range: U+2713;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body,
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+h1,
+h2,
+h3 {
+  font: inherit;
+}
+
+button,
+input {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  appearance: none;
+}
+
+button {
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Artboard */
+
+.page {
+  display: grid;
+  place-items: center;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  background: #e5e5e5;
+}
+
+.phone {
+  position: relative;
+  width: 252px;
+  height: 405px;
+  overflow: hidden;
+  border-radius: 20px;
+  box-shadow: var(--shadow-screen);
+  background: var(--white);
+  transform-origin: top left;
+  font-family: "Inter", sans-serif;
+  font-weight: 400;
+  line-height: normal;
+  font-synthesis: none;
+  -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: none;
+  text-size-adjust: none;
+}
+
+.layer,
+.screen {
+  position: absolute;
+  inset: 0;
+  width: 252px;
+  height: 405px;
+}
+
+.screen {
+  display: block;
+  overflow: hidden;
+  background: var(--white);
+}
+
+/* Screen transitions: the old screen stays mounted below the new one */
+
+.enter-dissolve {
+  animation: fade-in var(--transition) ease-out backwards;
+}
+
+.enter-slide {
+  animation: slide-in var(--transition) ease-out backwards;
+}
+
+.exit-slide {
+  animation: slide-out var(--transition) ease-out both;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes slide-in {
+  from {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes slide-out {
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+/* Shared pieces. Strokes are inset shadows so they don't shift children. */
+
+.topbar {
+  background: var(--purple);
+}
+
+.topbar-line {
+  background: var(--gold);
+}
+
+.topbar-title {
+  color: var(--white);
+  font-size: 13px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.heading {
+  color: var(--purple);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.center {
+  text-align: center;
+}
+
+.icon {
+  color: var(--purple);
+}
+
+.card {
+  border-radius: 10px;
+  background: var(--white);
+  box-shadow: inset 0 0 0 1px var(--card-stroke), var(--shadow-card);
+  white-space: nowrap;
+}
+
+.badge {
+  border: 2px solid var(--gold);
+  border-radius: 50%;
+  background: var(--field-stroke);
+  box-shadow: var(--shadow-badge);
+}
+
+.primary {
+  display: grid;
+  place-content: center;
+  background: var(--purple);
+  box-shadow: var(--shadow-button);
+  color: var(--white);
+}
+
+.field {
+  border-radius: 10px;
+  background: var(--tint);
+  box-shadow: inset 0 0 0 1px var(--field-stroke);
+  color: var(--muted);
+  font-size: 14px;
+  cursor: text;
+}
+
+input {
+  outline: none;
+}
+
+input::placeholder {
+  color: inherit;
+  opacity: 1;
+}
+
+/* Keep browser extras (autofill tint, Edge's password reveal icon) off the design */
+input:autofill {
+  -webkit-text-fill-color: var(--muted);
+  transition: background-color 99999s;
+}
+
+input::-ms-reveal {
+  display: none;
+}
+
+.row {
+  text-align: left;
+}
+
+.row-tile {
+  border-radius: 6px;
+  background: var(--tint);
+}
+
+.row-label {
+  color: var(--purple);
+  font-weight: 500;
+}
+
+.row-chevron {
+  color: var(--chevron);
+  font-weight: 500;
+}
+
+.row-large {
+  border-radius: 12px;
+}
+
+.row-large .row-tile {
+  border-radius: 8px;
+}
+
+.row-large .row-label {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.row-large .row-chevron {
+  font-size: 18px;
+}
+
+.row-small {
+  border-radius: 9px;
+}
+
+.row-small .row-label {
+  font-size: 11.5px;
+}
+
+.row-small .row-chevron {
+  font-size: 14px;
+}
+
+.row-app .row-label {
+  font-size: 13px;
+}
+
+.row-app .row-chevron {
+  font-size: 16px;
+}

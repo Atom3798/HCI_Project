@@ -1,0 +1,40 @@
+:root {
+  --purple: #231161;
+  --gold: #c99700;
+  --white: #ffffff;
+  --login-bg: #fdfdfd;
+  --tint: #ece9f5;
+  --field-stroke: #d6d0ea;
+  --card-stroke: #e2ddf0;
+  --panel: #f4f2fa;
+  --ink: #2b2945;
+  --muted: #5b5577;
+  --chevron: #8c85ad;
+  --green-text: #1c8033;
+  --green-pill: #e0f5e3;
+  --approve: #1c8033;
+  --deny: #b3261e;
+  --denied-bg: #b3261e;
+  --success-bg: #1c8033;
+  --error: #b3261e;
+
+  --shadow-screen: 0 10px 28px rgba(0, 0, 0, 0.14);
+  --shadow-card: 0 2px 6px rgba(35, 17, 97, 0.08);
+  --shadow-button: 0 4px 10px rgba(35, 17, 97, 0.28);
+  --shadow-badge: 0 4px 10px rgba(35, 17, 97, 0.15);
+  --shadow-request: 0 6px 16px rgba(35, 17, 97, 0.14);
+  --shadow-decision: 0 4px 10px rgba(0, 0, 0, 0.18);
+  --shadow-help: 0 2px 4px rgba(35, 17, 97, 0.2);
+  --shadow-toggle: 0 2px 6px rgba(35, 17, 97, 0.12);
+  --shadow-faq: 0 6px 16px rgba(0, 0, 0, 0.25);
+
+  --transition: 300ms; /* keep in sync with TRANSITION_MS in transition.ts */
+  --transition-faq: 200ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --transition: 0ms;
+    --transition-faq: 0ms;
+  }
+}

@@ -1,0 +1,508 @@
+/* Login */
+
+.login {
+  background: var(--login-bg);
+}
+
+/* Verify it's you */
+
+.help {
+  display: grid;
+  place-content: center;
+  border-radius: 50%;
+  background: var(--gold);
+  box-shadow: var(--shadow-help);
+  color: var(--purple);
+  font-family: "Inknut Antiqua", serif;
+  font-size: 17px;
+}
+
+/* Larger tap area than the visible circle */
+.help::after,
+.faq-close::after {
+  position: absolute;
+  inset: -5px;
+  content: "";
+}
+
+.toggle {
+  border-radius: 50%;
+  background: var(--white);
+  box-shadow: inset 0 0 0 1px var(--card-stroke), var(--shadow-toggle);
+}
+
+.toggle-caption {
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 500;
+  text-align: center;
+}
+
+.toggle .icon,
+.toggle-caption {
+  transition: opacity var(--transition) ease-out;
+}
+
+.faded {
+  opacity: 0;
+}
+
+.more-rows {
+  transition:
+    opacity var(--transition) ease-out,
+    transform var(--transition) ease-out,
+    visibility var(--transition);
+}
+
+.more-rows.collapsed {
+  opacity: 0;
+  transform: translateY(-8px);
+  visibility: hidden;
+}
+
+.recover-link {
+  color: var(--purple);
+  font-size: 11px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* Account recovery */
+
+.recover-text {
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 13px;
+  white-space: normal;
+}
+
+.recover-list {
+  color: var(--ink);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 16px;
+}
+
+.recover-list li::before {
+  content: "•";
+  margin-right: 6px;
+  color: var(--gold);
+}
+
+/* Security */
+
+.account .icon {
+  color: var(--white);
+}
+
+.security-caption,
+.security-email {
+  overflow: hidden;
+  text-align: center;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.security-caption {
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.security-email {
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.method-choice {
+  cursor: pointer;
+}
+
+.method-choice input {
+  z-index: 1;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.method-choice:has(:checked) {
+  box-shadow: inset 0 0 0 1.5px var(--purple), var(--shadow-card);
+}
+
+.method-choice:has(:focus-visible) {
+  outline: 2px solid var(--gold);
+  outline-offset: 1px;
+}
+
+.method-label {
+  color: var(--purple);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.radio-mark {
+  border: 1.5px solid var(--chevron);
+  border-radius: 50%;
+}
+
+:checked ~ .radio-mark {
+  border: 5px solid var(--purple);
+}
+
+.code {
+  display: grid;
+  place-content: center;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.codes-status {
+  color: var(--green-text);
+  font-size: 11px;
+  font-weight: 500;
+  text-align: center;
+}
+
+/* FAQ overlay. Backdrop and card fade separately: opacity on a shared parent
+   would switch off the backdrop blur during the fade. */
+
+.faq-backdrop,
+.faq-card {
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity var(--transition-faq) ease-out,
+    visibility var(--transition-faq);
+}
+
+.faq.open > * {
+  opacity: 1;
+  visibility: visible;
+}
+
+.faq-backdrop {
+  background: rgba(0, 0, 0, 0.2);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+}
+
+.faq-card {
+  border-radius: 12px;
+  background: var(--white);
+  box-shadow: var(--shadow-faq);
+}
+
+.faq-close {
+  display: grid;
+  place-content: center;
+  border-radius: 50%;
+  background: var(--purple);
+  color: var(--white);
+  font-family: "Instrument Sans", sans-serif;
+  font-size: 14px;
+}
+
+.faq-text {
+  color: var(--muted);
+  font-size: 10.5px;
+  line-height: 13px;
+}
+
+.faq-text h2 {
+  color: var(--purple);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 17px;
+}
+
+.faq-text h3 {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+/* One blank line before each question */
+.faq-item {
+  margin-top: 13px;
+}
+
+/* Push approval */
+
+.push-panel {
+  border-radius: 16px;
+  background: var(--panel);
+}
+
+.request-card {
+  border-radius: 14px;
+  background: var(--white);
+  box-shadow: inset 0 0 0 1.5px var(--gold), var(--shadow-request);
+}
+
+.request-card dl > div {
+  display: flex;
+  justify-content: space-between;
+  height: 21px;
+  font-size: 11px;
+}
+
+.request-card dt {
+  color: var(--muted);
+}
+
+.request-card dd {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.push-question {
+  color: var(--purple);
+  font-size: 16px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.decision {
+  color: var(--white);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.deny {
+  --fill: var(--deny);
+}
+
+.approve {
+  --fill: var(--approve);
+}
+
+.decision-circle,
+.decision-pill {
+  background: var(--fill);
+  box-shadow: var(--shadow-decision);
+}
+
+.decision-circle {
+  border-radius: 50%;
+}
+
+.decision-circle svg {
+  fill: none;
+  stroke: var(--white);
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.decision-pill {
+  display: grid;
+  place-content: center;
+  border-radius: 12px;
+}
+
+/* SMS, Enter code, Security key */
+
+.entry .field {
+  font-weight: 600;
+}
+
+.entry input {
+  text-align: center;
+}
+
+.tip {
+  display: grid;
+  place-content: center;
+  gap: 3px;
+  border-radius: 12px;
+  background: var(--panel);
+  color: var(--muted);
+  font-size: 10.5px;
+  text-align: center;
+}
+
+.tip strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+/* Protect your account */
+
+.step-number {
+  display: grid;
+  place-content: center;
+  border-radius: 50%;
+  background: var(--purple);
+  color: var(--white);
+  font-size: 10.5px;
+  font-weight: 600;
+}
+
+.step-text {
+  display: flex;
+  align-items: center;
+  color: var(--ink);
+  font-size: 10.5px;
+  font-weight: 500;
+  white-space: normal;
+}
+
+/* Denied, Success */
+
+.result {
+  color: var(--white);
+  text-align: center;
+}
+
+.denied {
+  background: var(--denied-bg);
+}
+
+.success {
+  background: var(--success-bg);
+}
+
+.result-title {
+  font-size: 30px;
+  font-weight: 600;
+}
+
+.result-caption {
+  font-size: 14px;
+}
+
+.denied-question {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.choice {
+  border-radius: 12px;
+  box-shadow: inset 0 0 0 1.5px var(--white);
+  color: var(--white);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.choice.solid {
+  background: var(--white);
+  color: var(--denied-bg);
+}
+
+.choice:focus-visible {
+  outline: 2px solid var(--white);
+  outline-offset: 2px;
+}
+
+/* App screens */
+
+.back {
+  color: var(--white);
+  font-size: 11px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.app-name {
+  color: var(--ink);
+  font-size: 18px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.status-pill {
+  display: grid;
+  place-content: center;
+  border-radius: 13px;
+  background: var(--green-pill);
+  color: var(--green-text);
+  font-size: 11px;
+  font-weight: 500;
+  white-space: pre;
+}
+
+.section-heading {
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.item-title {
+  color: var(--ink);
+  font-size: 11.5px;
+  font-weight: 600;
+}
+
+.item-sub {
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.announcement {
+  text-wrap: balance;
+}
+
+.stripe,
+.tile-accent {
+  border-radius: 2px;
+}
+
+.unread {
+  border-radius: 50%;
+  background: var(--purple);
+}
+
+.tile-accent {
+  background: var(--gold);
+}
+
+.tile-title {
+  color: var(--purple);
+  font-size: 10.5px;
+  font-weight: 600;
+}
+
+.info-label {
+  overflow: hidden;
+  color: var(--ink);
+  font-size: 11px;
+  font-weight: 500;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.info-value {
+  color: var(--purple);
+  font-size: 10.5px;
+  font-weight: 600;
+}
+
+.info-value.positive {
+  color: var(--green-text);
+}
+
+.join {
+  display: grid;
+  place-content: center;
+  border-radius: 11px;
+  background: var(--purple);
+  color: var(--white);
+  font-size: 10.5px;
+  font-weight: 600;
+}
+
+.search {
+  border-radius: 10px;
+  background: var(--tint);
+  box-shadow: inset 0 0 0 1px var(--card-stroke);
+  color: var(--muted);
+  font-size: 10.5px;
+  cursor: text;
+}
+
+.booking {
+  color: var(--green-text);
+  font-size: 10px;
+  font-weight: 500;
+}
